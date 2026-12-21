@@ -143,8 +143,10 @@ fi
 # 3. Name the concept
 say "set prima.yaml name: \"$NAME\" and slug: \"$SLUG\""
 if [[ "$APPLY" -eq 1 ]]; then
+  # & in a sed replacement means "the whole match", so escape it in the name.
+  NAME_SED="$(printf '%s' "$NAME" | sed 's/&/\\&/g')"
   sed -i.bak -E \
-    -e "s|^(  name: )\"[^\"]*\"|\1\"$NAME\"|" \
+    -e "s|^(  name: )\"[^\"]*\"|\1\"$NAME_SED\"|" \
     -e "s|^(  slug: )\"[^\"]*\"|\1\"$SLUG\"|" \
     prima.yaml
   rm -f prima.yaml.bak
