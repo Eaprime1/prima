@@ -24,6 +24,11 @@ concurrency:
 jobs:
   # Build job
   build:
+    # Runs in prima itself, on a manual run, or in a repo made from this
+    # template once it sets the repo variable PAGES_ENABLED to true
+    # (Settings > Secrets and variables > Actions > Variables) after turning
+    # Pages on. Without that, a new repo's first push would fail here.
+    if: ${{ github.repository == 'Eaprime1/prima' || github.event_name == 'workflow_dispatch' || vars.PAGES_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

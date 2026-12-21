@@ -29,7 +29,9 @@ unexusi/            connection spec for the Unexusi identity layer
 
 ## How to Fork This Template
 
-1. Fork or use this repo as a GitHub template.
+Step-by-step, with the first-run tool: [docs/new-repo-from-prima.md](docs/new-repo-from-prima.md).
+
+1. Use this repo as a GitHub template, then run `bash tools/new_from_prima.sh` (dry run first).
 2. Edit `prima.yaml` — give the concept its name, theme, and runtime requirements.
 3. Write the `world/` — who lives here, what this place is.
 4. Build out `quests/` — start with the awakening quest, then grow.

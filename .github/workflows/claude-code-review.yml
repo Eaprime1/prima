@@ -16,13 +16,23 @@ jobs:
       issues: read
       id-token: write
       actions: read
+    # A repo made from this template does not get prima's secrets.
+    # Without the secret this job explains itself and passes instead of failing.
+    env:
+      CLAUDE_TOKEN: ${{ secrets.CLAUDE_OAUTH_KEY_PRIMA }}
     steps:
+      - name: Skip when the review secret is not set
+        if: ${{ env.CLAUDE_TOKEN == '' }}
+        run: echo "::notice::CLAUDE_OAUTH_KEY_PRIMA is not set in this repo, so the Claude review is skipped. See docs/new-repo-from-prima.md."
+
       - name: Checkout repository
+        if: ${{ env.CLAUDE_TOKEN != '' }}
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
       - name: Run Claude Code Review
+        if: ${{ env.CLAUDE_TOKEN != '' }}
         id: claude-review
         uses: anthropics/claude-code-action@v1
         with:
