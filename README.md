@@ -49,6 +49,12 @@ Quests are **real work with narrative framing**, not tutorials disguised as stor
 
 See `quests/QUEST_SCHEMA.md` for the full spec.
 
+## Where the First Sparklization Journey Lives
+
+`The First Sparklization Journey.docx` and its image are kept on the branch
+`keep/first-sparklization-journey-files`, not on `main`, so a repo made from
+this template starts without them.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Multiple members can fill in quests, guides, world lore, and seeds — the template structure is designed for collaborative expansion.

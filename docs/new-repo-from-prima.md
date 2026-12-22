@@ -55,5 +55,5 @@ What `--apply` does, without deleting anything:
 
 ## Worth knowing
 
-- **Large files come along.** `The First Sparklization Journey.docx` (about 3 MB) and `the-first-sparklization-journey.jpg` (about 1 MB) are copied into every new repo. Move them in the new repo's first PR if they don't belong there.
+- **The First Sparklization Journey files are not in the template.** The docx (about 3 MB) and the jpg (about 1 MB) moved out of `main` so they don't copy into every new repo. They are kept whole on prima's branch `keep/first-sparklization-journey-files` and in `main`'s history before this change. "Use this template" leaves that branch behind unless "Include all branches" is ticked.
 - **Open PRs on prima don't travel.** Merge a prima PR first if the new repo should have its change.
