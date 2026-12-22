@@ -54,4 +54,5 @@ tools:
   ember: "tools/ember.sh"
   prime_check: "tools/prime_check.sh"
   scan_lexeme: "tools/scan_lexeme.sh"
+  new_from_prima: "tools/new_from_prima.sh"
   ethics_check: "tools/ethics_check.md"
